@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Tracker</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #f7f7f8;
+    color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+    margin: 0;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    padding: 32px 36px;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .date {
+    font-size: 13px;
+    color: #8a8a8a;
+    margin: 0 0 24px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  li:last-child {
+    border-bottom: none;
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 14px;
+    accent-color: #2f6fed;
+    cursor: pointer;
+  }
+
+  label {
+    font-size: 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  input[type="checkbox"]:checked + label {
+    color: #b0b0b0;
+    text-decoration: line-through;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Today's Habits</h1>
+    <p class="date" id="today"></p>
+
+    <ul>
+      <li>
+        <input type="checkbox" id="habit1">
+        <label for="habit1">Spanish practice</label>
+      </li>
+      <li>
+        <input type="checkbox" id="habit2">
+        <label for="habit2">Workout</label>
+      </li>
+      <li>
+        <input type="checkbox" id="habit3">
+        <label for="habit3">Read</label>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    document.getElementById('today').textContent = new Date().toLocaleDateString(undefined, {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+  </script>
+
+</body>
+</html>
